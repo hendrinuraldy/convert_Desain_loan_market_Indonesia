@@ -1,0 +1,67 @@
+/* ...existing code... */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* ...existing code... */
+/* Navbar default */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: transparent;
+  transition: all 0.4s ease;
+  z-index: 50;
+}
+
+/* Saat discroll */
+.navbar.scrolled {
+  background-color: rgba(37, 99, 235, 0.95); /* Biru Tailwind: bg-blue-600 */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(6px);
+}
+
+/* Logo muncul dengan animasi fade in */
+.logo {
+  animation: fadeInDown 0.8s ease forwards;
+}
+
+/* Link menu */
+.nav-link {
+  color: white;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Efek hover underline animasi */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -4px;
+  background-color: #bfdbfe; /* Biru muda */
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #bfdbfe;
+  transform: translateY(-2px);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Animasi logo */
+@keyframes fadeInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
